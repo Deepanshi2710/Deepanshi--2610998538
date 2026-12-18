@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML Practical File of Deepanshi (Roll No. 2610998538) - Practical 5 – CSS Text Formatting, Box Model and Units">
+  <meta name="author" content="Deepanshi">
+  <title>Practical 5 – CSS Text Formatting, Box Model and Units</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/github-dark.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">
+    <a href="index.html">&larr; Back to Home</a>
+    <span>Deepanshi &bull; Roll No. 2610998538</span>
+  </div></div>
+
+  <main class="page">
+    <h1>Practical 5 – CSS Text Formatting, Box Model and Units</h1>
+
+    <div class="aim">
+      <h2>Aim / Practical Question</h2>
+      <p>Use CSS to apply text formatting, background colors, borders, padding, and margins to different webpage elements. Illustrate the CSS box model by styling elements with borders and adjusting their properties. Implement a variety of CSS units such as em, rem, %, and px to observe how different units impact design.</p>
+      <p class="lab-ref">Lab Plan reference: Labs 13–16</p>
+    </div>
+
+    <h2>Source Code</h2>
+    <p>Save the code below as <b>index.html</b> and open it in a browser. The file runs on its own.</p>
+    
+    <div class="file-panel active" id="p5-f0">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;CSS Text Formatting, Box Model and Units&lt;/title&gt;
+
+  &lt;style&gt;
+    /* The root font size is the base for every rem value */
+    html { font-size: 16px; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 { text-align: center; color: #1e3a8a; }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 20px;
+      margin: 0 auto 24px auto;
+      max-width: 800px;
+    }
+
+    h2 { margin-top: 0; color: #0f172a; border-bottom: 2px solid #93c5fd; padding-bottom: 6px; }
+
+    /* ========== 1. TEXT FORMATTING ========== */
+    .text-demo p { margin: 8px 0; }
+    .bold      { font-weight: bold; }
+    .italic    { font-style: italic; }
+    .underline { text-decoration: underline; }
+    .upper     { text-transform: uppercase; letter-spacing: 3px; }
+    .centered  { text-align: center; }
+    .big-serif { font-family: Georgia, serif; font-size: 24px; color: #7c2d12; }
+    .spaced    { line-height: 2; word-spacing: 6px; }
+
+    /* ========== 2. BACKGROUND, BORDERS, PADDING, MARGINS ========== */
+    .style-box {
+      background-color: #dbeafe;      /* background colour */
+      border: 3px solid #1d4ed8;      /* border */
+      padding: 15px;                  /* space inside the border */
+      margin: 20px 0;                 /* space outside the border */
+    }
+    .dashed, .dotted { margin: 20px 0; }
+    .dashed { border: 3px dashed #b91c1c; background-color: #fee2e2; padding: 10px 30px; }
+    .dotted { border: 4px dotted #15803d; background-color: #dcfce7; padding: 25px 10px; border-radius: 12px; }
+
+    /* ========== 3. CSS BOX MODEL ========== */
+    .box-model {
+      width: 300px;
+      height: 80px;
+      padding: 20px;
+      border: 10px solid #7c3aed;
+      margin: 30px;
+      background-color: #ede9fe;
+      outline: 2px dashed #94a3b8;     /* outline is drawn outside the margin edge of the border */
+    }
+    /* content-box (default): total width = width + padding + border  = 300 + 40 + 20 = 360px */
+    .content-box { box-sizing: content-box; }
+    /* border-box: width already includes padding and border          = 300px */
+    .border-box  { box-sizing: border-box; }
+
+    /* ========== 4. CSS UNITS ========== */
+    .unit-parent {
+      font-size: 20px;
+      width: 100%;
+      background-color: #fef3c7;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .px-box   { width: 200px;   background-color: #fca5a5; margin: 6px 0; padding: 6px; }   /* fixed size */
+    .pct-box  { width: 50%;     background-color: #86efac; margin: 6px 0; padding: 6px; }   /* 50% of parent width */
+    .em-box   { font-size: 1.5em;  background-color: #93c5fd; margin: 6px 0; padding: 0.5em; } /* 1.5 x parent font size (20px) = 30px */
+    .rem-box  { font-size: 1.5rem; background-color: #d8b4fe; margin: 6px 0; padding: 0.5rem; } /* 1.5 x root font size (16px) = 24px */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;CSS Text Formatting, Box Model and Units&lt;/h1&gt;
+
+  &lt;!-- ========== 1. TEXT FORMATTING ========== --&gt;
+  &lt;section class=&quot;text-demo&quot;&gt;
+    &lt;h2&gt;1. Text Formatting&lt;/h2&gt;
+    &lt;p class=&quot;bold&quot;&gt;This text is bold.&lt;/p&gt;
+    &lt;p class=&quot;italic&quot;&gt;This text is italic.&lt;/p&gt;
+    &lt;p class=&quot;underline&quot;&gt;This text is underlined.&lt;/p&gt;
+    &lt;p class=&quot;upper&quot;&gt;This text is uppercase with letter spacing.&lt;/p&gt;
+    &lt;p class=&quot;centered&quot;&gt;This text is center aligned.&lt;/p&gt;
+    &lt;p class=&quot;big-serif&quot;&gt;This text uses a different font family, size and colour.&lt;/p&gt;
+    &lt;p class=&quot;spaced&quot;&gt;This text has increased line height and word spacing so that it is easier to read.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ========== 2. BACKGROUND, BORDERS, PADDING, MARGINS ========== --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;2. Background Colours, Borders, Padding and Margins&lt;/h2&gt;
+    &lt;div class=&quot;style-box&quot;&gt;Solid border, 15px padding and 20px margin.&lt;/div&gt;
+    &lt;div class=&quot;dashed&quot;&gt;Dashed border with different left/right and top/bottom padding.&lt;/div&gt;
+    &lt;div class=&quot;dotted&quot;&gt;Dotted border with rounded corners.&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ========== 3. BOX MODEL ========== --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;3. The CSS Box Model&lt;/h2&gt;
+    &lt;p&gt;Both boxes below have &lt;code&gt;width: 300px&lt;/code&gt;, &lt;code&gt;padding: 20px&lt;/code&gt; and &lt;code&gt;border: 10px&lt;/code&gt;.&lt;/p&gt;
+    &lt;div class=&quot;box-model content-box&quot;&gt;content-box: total width = 300 + 2&amp;times;20 + 2&amp;times;10 = 360px&lt;/div&gt;
+    &lt;div class=&quot;box-model border-box&quot;&gt;border-box: total width = 300px&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ========== 4. UNITS ========== --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;4. CSS Units: px, %, em and rem&lt;/h2&gt;
+    &lt;div class=&quot;unit-parent&quot;&gt;
+      Parent: font-size 20px, width 100%
+      &lt;div class=&quot;px-box&quot;&gt;width: 200px (fixed)&lt;/div&gt;
+      &lt;div class=&quot;pct-box&quot;&gt;width: 50% (relative to parent width)&lt;/div&gt;
+      &lt;div class=&quot;em-box&quot;&gt;font-size: 1.5em (1.5 &amp;times; parent 20px = 30px)&lt;/div&gt;
+      &lt;div class=&quot;rem-box&quot;&gt;font-size: 1.5rem (1.5 &amp;times; root 16px = 24px)&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Resize the browser window: the &lt;b&gt;%&lt;/b&gt; box changes width, while the &lt;b&gt;px&lt;/b&gt; box stays the same.&lt;/p&gt;
+  &lt;/section&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </div>
+
+    <div class="output-head">
+      <h2>Output</h2>
+      <a class="btn-link" href="demos/practical5/index.html" target="_blank" rel="noopener">Open output in a new tab &#8599;</a>
+    </div>
+    <iframe class="output-frame" src="demos/practical5/index.html" title="Output of Practical 5"></iframe>
+
+    <p style="margin-top:28px"><a class="btn-link" href="index.html">&larr; Back to Home</a></p>
+  </main>
+
+  <footer class="site-footer">HTML Practical File &bull; Deepanshi &bull; Roll No. 2610998538</footer>
+
+  <script src="js/highlight.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

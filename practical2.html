@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML Practical File of Deepanshi (Roll No. 2610998538) - Practical 2 – Basic Blog Webpage using Semantic HTML">
+  <meta name="author" content="Deepanshi">
+  <title>Practical 2 – Basic Blog Webpage using Semantic HTML</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/github-dark.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">
+    <a href="index.html">&larr; Back to Home</a>
+    <span>Deepanshi &bull; Roll No. 2610998538</span>
+  </div></div>
+
+  <main class="page">
+    <h1>Practical 2 – Basic Blog Webpage using Semantic HTML</h1>
+
+    <div class="aim">
+      <h2>Aim / Practical Question</h2>
+      <p>Create a basic blog webpage that includes a header, paragraph text, and both ordered and unordered lists. Insert an image and add hyperlinks, including both internal (within the same website) and external (to other websites) links. Structure the blog content using semantic HTML tags such as &lt;header&gt;, &lt;main&gt;, and &lt;footer&gt; for better readability and SEO.</p>
+      <p class="lab-ref">Lab Plan reference: Labs 3–6</p>
+    </div>
+
+    <h2>Source Code</h2>
+    <p>Each tab below is a separate file of this practical. Save all of them in one folder (keeping the same file names) and open <b>index.html</b> in a browser. The image <b>images/blog-banner.svg</b> must be placed in an <b>images</b> folder next to the HTML file.</p>
+    <div class="file-tabs"><button type="button" class="active" data-target="p2-f0">index.html</button><button type="button" class="" data-target="p2-f1">about.html</button></div>
+    <div class="file-panel active" id="p2-f0">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;My HTML Blog&lt;/title&gt;
+&lt;/head&gt;
+&lt;body id=&quot;top&quot;&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;My HTML Blog&lt;/h1&gt;
+    &lt;p&gt;Notes and tips from my journey of learning web development&lt;/p&gt;
+    &lt;nav&gt;
+      &lt;!-- Internal links: jump to sections of this page and to another page of this website --&gt;
+      &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt; |
+      &lt;a href=&quot;#steps&quot;&gt;Steps&lt;/a&gt; |
+      &lt;a href=&quot;#tools&quot;&gt;Tools&lt;/a&gt; |
+      &lt;a href=&quot;about.html&quot;&gt;About the Author&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;article id=&quot;about&quot;&gt;
+      &lt;h2&gt;Why Learn HTML?&lt;/h2&gt;
+      &lt;img src=&quot;images/blog-banner.svg&quot; alt=&quot;Banner image of the blog showing the text Learning HTML&quot; width=&quot;600&quot;&gt;
+      &lt;p&gt;
+        HTML (HyperText Markup Language) is the standard language used to create web pages.
+        Every website you visit is built on top of HTML, so it is the first step for every
+        web developer.
+      &lt;/p&gt;
+      &lt;p&gt;
+        In this blog I share what I learn, in simple words, so that other beginners
+        can follow along easily.
+      &lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;section id=&quot;steps&quot;&gt;
+      &lt;h2&gt;Steps to Create a Web Page&lt;/h2&gt;
+      &lt;!-- Ordered list --&gt;
+      &lt;ol&gt;
+        &lt;li&gt;Create a new file and save it with the .html extension.&lt;/li&gt;
+        &lt;li&gt;Write the basic HTML5 structure.&lt;/li&gt;
+        &lt;li&gt;Add headings, paragraphs, images and links.&lt;/li&gt;
+        &lt;li&gt;Open the file in a web browser to see the result.&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;tools&quot;&gt;
+      &lt;h2&gt;Tools Every Beginner Needs&lt;/h2&gt;
+      &lt;!-- Unordered list --&gt;
+      &lt;ul&gt;
+        &lt;li&gt;A text editor such as VS Code or Notepad++&lt;/li&gt;
+        &lt;li&gt;A web browser such as Chrome or Firefox&lt;/li&gt;
+        &lt;li&gt;A GitHub account to publish your work&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;links&quot;&gt;
+      &lt;h2&gt;Useful Links&lt;/h2&gt;
+      &lt;!-- External links: open other websites in a new tab --&gt;
+      &lt;p&gt;
+        Read more on
+        &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Learn/HTML&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;MDN Web Docs&lt;/a&gt;
+        or
+        &lt;a href=&quot;https://www.w3schools.com/html/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;W3Schools&lt;/a&gt;.
+      &lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 My HTML Blog. All rights reserved.&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;#top&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </div><div class="file-panel" id="p2-f1">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;About the Author - My HTML Blog&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;About the Author&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;p&gt;
+      I am a college student learning web development. This blog is my practical
+      for creating a web page using semantic HTML elements.
+    &lt;/p&gt;
+    &lt;!-- Internal link back to the main blog page --&gt;
+    &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;&amp;larr; Back to the Blog&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 My HTML Blog. All rights reserved.&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </div>
+
+    <div class="output-head">
+      <h2>Output</h2>
+      <a class="btn-link" href="demos/practical2/index.html" target="_blank" rel="noopener">Open output in a new tab &#8599;</a>
+    </div>
+    <iframe class="output-frame" src="demos/practical2/index.html" title="Output of Practical 2"></iframe>
+
+    <p style="margin-top:28px"><a class="btn-link" href="index.html">&larr; Back to Home</a></p>
+  </main>
+
+  <footer class="site-footer">HTML Practical File &bull; Deepanshi &bull; Roll No. 2610998538</footer>
+
+  <script src="js/highlight.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

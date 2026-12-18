@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML Practical File of Deepanshi (Roll No. 2610998538) - Practical 3 – Contact Form, Product Listing Table, Favicon and Meta Tags">
+  <meta name="author" content="Deepanshi">
+  <title>Practical 3 – Contact Form, Product Listing Table, Favicon and Meta Tags</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/github-dark.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">
+    <a href="index.html">&larr; Back to Home</a>
+    <span>Deepanshi &bull; Roll No. 2610998538</span>
+  </div></div>
+
+  <main class="page">
+    <h1>Practical 3 – Contact Form, Product Listing Table, Favicon and Meta Tags</h1>
+
+    <div class="aim">
+      <h2>Aim / Practical Question</h2>
+      <p>Design a contact form that includes a variety of input elements such as text fields, radio buttons, checkboxes, dropdown selections, and a text area. Construct a product listing section using an HTML table, incorporating borders, cell spacing, and alignment features for proper layout. Enhance the webpage with a favicon and appropriate meta tags to improve SEO and user experience.</p>
+      <p class="lab-ref">Lab Plan reference: Labs 7–10</p>
+    </div>
+
+    <h2>Source Code</h2>
+    <p>Each tab below is a separate file of this practical. Save all of them in one folder (keeping the same file names) and open <b>index.html</b> in a browser.</p>
+    <div class="file-tabs"><button type="button" class="active" data-target="p3-f0">index.html</button><button type="button" class="" data-target="p3-f1">favicon.svg</button></div>
+    <div class="file-panel active" id="p3-f0">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;!-- Meta tags for character set, responsiveness and SEO --&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Contact form and product listing table created using HTML5 form elements and table features.&quot;&gt;
+  &lt;meta name=&quot;keywords&quot; content=&quot;HTML, contact form, product table, favicon, meta tags&quot;&gt;
+  &lt;meta name=&quot;author&quot; content=&quot;Deepanshi&quot;&gt;
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#1e3a8a&quot;&gt;
+
+  &lt;title&gt;Contact Form and Product Listing&lt;/title&gt;
+
+  &lt;!-- Favicon --&gt;
+  &lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;favicon.svg&quot;&gt;
+
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { color: #1e3a8a; }
+    label { display: inline-block; margin-top: 8px; }
+    fieldset { max-width: 520px; margin-bottom: 20px; }
+
+    /* Table: borders, cell spacing and alignment */
+    table {
+      border: 2px solid #1e3a8a;
+      border-collapse: separate;
+      border-spacing: 6px;      /* cell spacing */
+    }
+    th, td {
+      border: 1px solid #64748b;
+      padding: 10px;            /* cell padding */
+    }
+    th { background-color: #dbeafe; }
+    td.price { text-align: right; }   /* alignment */
+    td.center, th.center { text-align: center; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;Contact Us&lt;/h1&gt;
+
+  &lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Contact Form&lt;/legend&gt;
+
+      &lt;!-- Text fields --&gt;
+      &lt;label for=&quot;name&quot;&gt;Full Name:&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Enter your name&quot; required&gt;&lt;br&gt;
+
+      &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;Enter your email&quot; required&gt;&lt;br&gt;
+
+      &lt;!-- Radio buttons --&gt;
+      &lt;p&gt;Gender:&lt;/p&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;female&quot; name=&quot;gender&quot; value=&quot;female&quot;&gt;
+      &lt;label for=&quot;female&quot;&gt;Female&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;male&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt;
+      &lt;label for=&quot;male&quot;&gt;Male&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;other&quot; name=&quot;gender&quot; value=&quot;other&quot;&gt;
+      &lt;label for=&quot;other&quot;&gt;Other&lt;/label&gt;
+
+      &lt;!-- Checkboxes --&gt;
+      &lt;p&gt;Interests:&lt;/p&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;html&quot; name=&quot;interests&quot; value=&quot;html&quot;&gt;
+      &lt;label for=&quot;html&quot;&gt;HTML&lt;/label&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;css&quot; name=&quot;interests&quot; value=&quot;css&quot;&gt;
+      &lt;label for=&quot;css&quot;&gt;CSS&lt;/label&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;js&quot; name=&quot;interests&quot; value=&quot;javascript&quot;&gt;
+      &lt;label for=&quot;js&quot;&gt;JavaScript&lt;/label&gt;
+
+      &lt;!-- Dropdown selection --&gt;
+      &lt;p&gt;&lt;label for=&quot;course&quot;&gt;Course:&lt;/label&gt;&lt;/p&gt;
+      &lt;select id=&quot;course&quot; name=&quot;course&quot;&gt;
+        &lt;option value=&quot;&quot;&gt;-- Select a course --&lt;/option&gt;
+        &lt;option value=&quot;btech&quot;&gt;B.Tech&lt;/option&gt;
+        &lt;option value=&quot;bca&quot;&gt;BCA&lt;/option&gt;
+        &lt;option value=&quot;mca&quot;&gt;MCA&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;!-- Text area --&gt;
+      &lt;p&gt;&lt;label for=&quot;message&quot;&gt;Message:&lt;/label&gt;&lt;/p&gt;
+      &lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;5&quot; cols=&quot;40&quot; placeholder=&quot;Write your message here&quot;&gt;&lt;/textarea&gt;
+
+      &lt;p&gt;
+        &lt;input type=&quot;submit&quot; value=&quot;Send Message&quot;&gt;
+        &lt;input type=&quot;reset&quot; value=&quot;Clear&quot;&gt;
+      &lt;/p&gt;
+    &lt;/fieldset&gt;
+  &lt;/form&gt;
+
+  &lt;h2&gt;Product Listing&lt;/h2&gt;
+
+  &lt;table&gt;
+    &lt;caption&gt;Available Products&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th class=&quot;center&quot;&gt;ID&lt;/th&gt;
+        &lt;th&gt;Product Name&lt;/th&gt;
+        &lt;th&gt;Category&lt;/th&gt;
+        &lt;th&gt;Price (&amp;#8377;)&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;center&quot;&gt;101&lt;/td&gt;
+        &lt;td&gt;Wireless Mouse&lt;/td&gt;
+        &lt;td&gt;Accessories&lt;/td&gt;
+        &lt;td class=&quot;price&quot;&gt;599&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;center&quot;&gt;102&lt;/td&gt;
+        &lt;td&gt;Mechanical Keyboard&lt;/td&gt;
+        &lt;td&gt;Accessories&lt;/td&gt;
+        &lt;td class=&quot;price&quot;&gt;2,499&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;center&quot;&gt;103&lt;/td&gt;
+        &lt;td&gt;Laptop Stand&lt;/td&gt;
+        &lt;td&gt;Furniture&lt;/td&gt;
+        &lt;td class=&quot;price&quot;&gt;1,299&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;center&quot;&gt;104&lt;/td&gt;
+        &lt;td&gt;USB-C Hub&lt;/td&gt;
+        &lt;td&gt;Accessories&lt;/td&gt;
+        &lt;td class=&quot;price&quot;&gt;1,799&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </div><div class="file-panel" id="p3-f1">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot;&gt;
+  &lt;rect width=&quot;64&quot; height=&quot;64&quot; rx=&quot;12&quot; fill=&quot;#1e3a8a&quot;/&gt;
+  &lt;text x=&quot;32&quot; y=&quot;43&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial, sans-serif&quot; font-size=&quot;30&quot; font-weight=&quot;bold&quot; fill=&quot;#ffffff&quot;&gt;&amp;lt;/&amp;gt;&lt;/text&gt;
+&lt;/svg&gt;
+</code></pre>
+    </div>
+
+    <div class="output-head">
+      <h2>Output</h2>
+      <a class="btn-link" href="demos/practical3/index.html" target="_blank" rel="noopener">Open output in a new tab &#8599;</a>
+    </div>
+    <iframe class="output-frame" src="demos/practical3/index.html" title="Output of Practical 3"></iframe>
+
+    <p style="margin-top:28px"><a class="btn-link" href="index.html">&larr; Back to Home</a></p>
+  </main>
+
+  <footer class="site-footer">HTML Practical File &bull; Deepanshi &bull; Roll No. 2610998538</footer>
+
+  <script src="js/highlight.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML Practical File of Deepanshi (Roll No. 2610998538) - Practical 8 – Bootstrap Grid System, Utility Classes and Static Website Deployment on GitHub Pages">
+  <meta name="author" content="Deepanshi">
+  <title>Practical 8 – Bootstrap Grid System, Utility Classes and Static Website Deployment on GitHub Pages</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/github-dark.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">
+    <a href="index.html">&larr; Back to Home</a>
+    <span>Deepanshi &bull; Roll No. 2610998538</span>
+  </div></div>
+
+  <main class="page">
+    <h1>Practical 8 – Bootstrap Grid System, Utility Classes and Static Website Deployment on GitHub Pages</h1>
+
+    <div class="aim">
+      <h2>Aim / Practical Question</h2>
+      <p>Develop a Web Page Layout using Bootstrap Grid System and Utility Classes. Design and deploy a Static Website to GitHub Pages</p>
+      <p class="lab-ref">Lab Plan reference: Labs 27–30</p>
+    </div>
+
+    <h2>Source Code</h2>
+    <p>Save the code below as <b>index.html</b> and open it in a browser. The file runs on its own.</p>
+    
+    <div class="file-panel active" id="p8-f0">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Bootstrap Grid System and Utility Classes&lt;/title&gt;
+
+  &lt;!-- Bootstrap 5 CSS (loaded from CDN, internet connection required) --&gt;
+  &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body class=&quot;bg-light&quot;&gt;
+
+  &lt;!-- Header: background, text colour, padding and text alignment utilities --&gt;
+  &lt;header class=&quot;bg-primary text-white text-center py-4&quot;&gt;
+    &lt;h1 class=&quot;mb-1&quot;&gt;My Static Website&lt;/h1&gt;
+    &lt;p class=&quot;mb-0&quot;&gt;Layout built with the Bootstrap Grid System and Utility Classes&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;div class=&quot;container my-4&quot;&gt;
+
+    &lt;!-- Row with 3 equal columns on medium screens, stacked on mobile --&gt;
+    &lt;h2 class=&quot;border-bottom pb-2&quot;&gt;Three Equal Columns&lt;/h2&gt;
+    &lt;div class=&quot;row g-3 mb-4&quot;&gt;
+      &lt;div class=&quot;col-12 col-md-4&quot;&gt;
+        &lt;div class=&quot;p-3 bg-white border rounded shadow-sm h-100&quot;&gt;
+          &lt;h5 class=&quot;text-primary&quot;&gt;Column 1&lt;/h5&gt;
+          &lt;p class=&quot;mb-0&quot;&gt;col-12 on mobile, col-md-4 on tablets and desktops.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;col-12 col-md-4&quot;&gt;
+        &lt;div class=&quot;p-3 bg-white border rounded shadow-sm h-100&quot;&gt;
+          &lt;h5 class=&quot;text-success&quot;&gt;Column 2&lt;/h5&gt;
+          &lt;p class=&quot;mb-0&quot;&gt;The grid has 12 columns, so three columns of 4 fill one row.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;col-12 col-md-4&quot;&gt;
+        &lt;div class=&quot;p-3 bg-white border rounded shadow-sm h-100&quot;&gt;
+          &lt;h5 class=&quot;text-danger&quot;&gt;Column 3&lt;/h5&gt;
+          &lt;p class=&quot;mb-0&quot;&gt;Columns stack vertically when the screen is smaller than 768px.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Sidebar + main content layout --&gt;
+    &lt;h2 class=&quot;border-bottom pb-2&quot;&gt;Sidebar and Main Content&lt;/h2&gt;
+    &lt;div class=&quot;row g-3 mb-4&quot;&gt;
+      &lt;aside class=&quot;col-12 col-lg-3&quot;&gt;
+        &lt;div class=&quot;p-3 bg-dark text-white rounded&quot;&gt;
+          &lt;h5&gt;Sidebar&lt;/h5&gt;
+          &lt;ul class=&quot;list-unstyled mb-0&quot;&gt;
+            &lt;li class=&quot;py-1&quot;&gt;Home&lt;/li&gt;
+            &lt;li class=&quot;py-1&quot;&gt;About&lt;/li&gt;
+            &lt;li class=&quot;py-1&quot;&gt;Contact&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/aside&gt;
+      &lt;main class=&quot;col-12 col-lg-9&quot;&gt;
+        &lt;div class=&quot;p-3 bg-white border rounded&quot;&gt;
+          &lt;h5&gt;Main Content&lt;/h5&gt;
+          &lt;p&gt;The sidebar takes 3 of 12 columns and the content takes 9 columns on large screens (&lt;code&gt;col-lg-3&lt;/code&gt; and &lt;code&gt;col-lg-9&lt;/code&gt;).&lt;/p&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn btn-primary me-2&quot;&gt;Primary&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-secondary&quot;&gt;Secondary&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Utility classes demo: flex, spacing, colours, borders, shadow, text --&gt;
+    &lt;h2 class=&quot;border-bottom pb-2&quot;&gt;Utility Classes&lt;/h2&gt;
+    &lt;div class=&quot;d-flex justify-content-between align-items-center bg-white border rounded p-3 mb-3&quot;&gt;
+      &lt;span class=&quot;fw-bold text-uppercase&quot;&gt;d-flex + justify-content-between&lt;/span&gt;
+      &lt;span class=&quot;badge bg-success&quot;&gt;Badge&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;row text-center g-2 mb-4&quot;&gt;
+      &lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;p-3 bg-primary text-white rounded&quot;&gt;bg-primary&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;p-3 bg-success text-white rounded&quot;&gt;bg-success&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;p-3 bg-warning text-dark rounded&quot;&gt;bg-warning&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;p-3 bg-danger text-white rounded&quot;&gt;bg-danger&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+  &lt;footer class=&quot;bg-dark text-white text-center py-3&quot;&gt;
+    &lt;small&gt;&amp;copy; 2026 My Static Website&lt;/small&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </div>
+
+    <div class="output-head">
+      <h2>Output</h2>
+      <a class="btn-link" href="demos/practical8/index.html" target="_blank" rel="noopener">Open output in a new tab &#8599;</a>
+    </div>
+    <iframe class="output-frame" src="demos/practical8/index.html" title="Output of Practical 8"></iframe>
+
+  <h2>Deploying the Static Website to GitHub Pages</h2>
+  <div class="note-box">
+    <p>The complete practical file is a static website (only HTML, CSS, JavaScript, images and a PDF), so it can be hosted free on GitHub Pages:</p>
+    <ol>
+      <li>Create a new <b>public</b> repository on GitHub (for example <code>html-practical-file</code>).</li>
+      <li>Upload all the files and folders of this project, keeping <code>index.html</code> in the root of the repository.</li>
+      <li>Open the repository <b>Settings &rarr; Pages</b>.</li>
+      <li>Under <b>Build and deployment</b>, choose <b>Deploy from a branch</b>, select the <code>main</code> branch and the <code>/ (root)</code> folder, then click <b>Save</b>.</li>
+      <li>Wait one to two minutes. The live site opens at <code>https://&lt;your-username&gt;.github.io/&lt;repository-name&gt;/</code>.</li>
+    </ol>
+  </div>
+
+    <p style="margin-top:28px"><a class="btn-link" href="index.html">&larr; Back to Home</a></p>
+  </main>
+
+  <footer class="site-footer">HTML Practical File &bull; Deepanshi &bull; Roll No. 2610998538</footer>
+
+  <script src="js/highlight.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

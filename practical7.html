@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML Practical File of Deepanshi (Roll No. 2610998538) - Practical 7 – CSS Pseudo-classes, Pseudo-elements and Animation">
+  <meta name="author" content="Deepanshi">
+  <title>Practical 7 – CSS Pseudo-classes, Pseudo-elements and Animation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/github-dark.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">
+    <a href="index.html">&larr; Back to Home</a>
+    <span>Deepanshi &bull; Roll No. 2610998538</span>
+  </div></div>
+
+  <main class="page">
+    <h1>Practical 7 – CSS Pseudo-classes, Pseudo-elements and Animation</h1>
+
+    <div class="aim">
+      <h2>Aim / Practical Question</h2>
+      <p>Create interactive hover effects using pseudo-classes like :hover and :active on various elements. Use pseudo-elements ::before and ::after to insert decorative or functional content without modifying HTML. Develop a simple CSS animation (e.g., fading in/out an image or transforming a button on hover).</p>
+      <p class="lab-ref">Lab Plan reference: Labs 21–26</p>
+    </div>
+
+    <h2>Source Code</h2>
+    <p>Save the code below as <b>index.html</b> and open it in a browser. The file runs on its own.</p>
+    
+    <div class="file-panel active" id="p7-f0">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;CSS Pseudo-classes, Pseudo-elements and Animation&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 { text-align: center; color: #1e3a8a; }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      max-width: 800px;
+      margin: 0 auto 24px auto;
+      padding: 20px;
+    }
+
+    h2 { margin-top: 0; color: #0f172a; }
+
+    /* ========== 1. PSEUDO-CLASSES :hover and :active ========== */
+
+    /* Button */
+    .btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    .btn:hover  { background-color: #1d4ed8; transform: scale(1.1); }
+    .btn:active { background-color: #1e3a8a; transform: scale(0.95); }
+
+    /* Link */
+    .link { color: #2563eb; text-decoration: none; }
+    .link:hover  { color: #db2777; text-decoration: underline; }
+    .link:active { color: #be123c; }
+
+    /* Card */
+    .hover-card {
+      background-color: #e0f2fe;
+      padding: 16px;
+      border-radius: 8px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .hover-card:hover  { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); transform: translateY(-6px); }
+    .hover-card:active { background-color: #bae6fd; }
+
+    /* List items */
+    .menu li { padding: 6px; list-style: none; transition: background-color 0.3s; }
+    .menu li:hover { background-color: #fef08a; }
+
+    /* ========== 2. PSEUDO-ELEMENTS ::before and ::after ========== */
+
+    /* Decorative content added before every heading with class &quot;fancy&quot; */
+    .fancy::before { content: &quot;\2605  &quot;; color: #f59e0b; }
+    .fancy::after  { content: &quot;  \2605&quot;; color: #f59e0b; }
+
+    /* Functional content: add a label before and an icon after external links */
+    a.external::after { content: &quot; \2197&quot;; font-size: 0.8em; }
+
+    /* Functional content: add &quot;Note:&quot; before every paragraph with class &quot;note&quot; */
+    .note::before {
+      content: &quot;Note: &quot;;
+      font-weight: bold;
+      color: #b91c1c;
+    }
+
+    /* Decorative underline bar made only with CSS */
+    .title-bar { position: relative; padding-bottom: 10px; }
+    .title-bar::after {
+      content: &quot;&quot;;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 80px;
+      height: 4px;
+      background-color: #2563eb;
+      transition: width 0.4s;
+    }
+    .title-bar:hover::after { width: 100%; }
+
+    /* ========== 3. CSS ANIMATION ========== */
+
+    /* Fade in and out (repeats forever) */
+    @keyframes fadeInOut {
+      0%   { opacity: 0; }
+      50%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .fade-box {
+      width: 200px;
+      height: 100px;
+      background-color: #2563eb;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      animation: fadeInOut 3s ease-in-out infinite;
+    }
+
+    /* Slide in once when the page loads */
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
+    }
+    .slide-box {
+      background-color: #16a34a;
+      color: #ffffff;
+      padding: 14px;
+      border-radius: 8px;
+      animation: slideIn 1.5s ease-out;
+    }
+
+    /* Button that transforms on hover */
+    .rotate-btn {
+      background-color: #db2777;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.5s, background-color 0.5s;
+    }
+    .rotate-btn:hover { transform: rotate(360deg) scale(1.2); background-color: #9d174d; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;Pseudo-classes, Pseudo-elements and Animation&lt;/h1&gt;
+
+  &lt;!-- ========== 1. PSEUDO-CLASSES ========== --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;1. Hover and Active Effects (pseudo-classes)&lt;/h2&gt;
+    &lt;p&gt;Move the mouse over and press each element below.&lt;/p&gt;
+
+    &lt;p&gt;&lt;button class=&quot;btn&quot;&gt;Hover and click me&lt;/button&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;#&quot; class=&quot;link&quot;&gt;Hover and click this link&lt;/a&gt;&lt;/p&gt;
+
+    &lt;div class=&quot;hover-card&quot;&gt;Hover over this card: it lifts up and gets a shadow.&lt;/div&gt;
+
+    &lt;ul class=&quot;menu&quot;&gt;
+      &lt;li&gt;Home&lt;/li&gt;
+      &lt;li&gt;About&lt;/li&gt;
+      &lt;li&gt;Contact&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ========== 2. PSEUDO-ELEMENTS ========== --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;2. ::before and ::after (pseudo-elements)&lt;/h2&gt;
+    &lt;h3 class=&quot;fancy&quot;&gt;Decorative Heading&lt;/h3&gt;
+    &lt;p class=&quot;note&quot;&gt;This text got its label from the ::before pseudo-element without changing the HTML.&lt;/p&gt;
+    &lt;p&gt;Visit &lt;a href=&quot;https://developer.mozilla.org&quot; class=&quot;external&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;MDN Web Docs&lt;/a&gt; (an arrow is added by ::after).&lt;/p&gt;
+    &lt;h3 class=&quot;title-bar&quot;&gt;Hover this heading to grow the bar&lt;/h3&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ========== 3. ANIMATION ========== --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;3. CSS Animation&lt;/h2&gt;
+    &lt;div class=&quot;fade-box&quot;&gt;Fading in and out&lt;/div&gt;
+    &lt;p&gt;&lt;/p&gt;
+    &lt;div class=&quot;slide-box&quot;&gt;This box slid in when the page loaded (reload to see it again).&lt;/div&gt;
+    &lt;p&gt;&lt;button class=&quot;rotate-btn&quot;&gt;Hover to transform&lt;/button&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </div>
+
+    <div class="output-head">
+      <h2>Output</h2>
+      <a class="btn-link" href="demos/practical7/index.html" target="_blank" rel="noopener">Open output in a new tab &#8599;</a>
+    </div>
+    <iframe class="output-frame" src="demos/practical7/index.html" title="Output of Practical 7"></iframe>
+
+    <p style="margin-top:28px"><a class="btn-link" href="index.html">&larr; Back to Home</a></p>
+  </main>
+
+  <footer class="site-footer">HTML Practical File &bull; Deepanshi &bull; Roll No. 2610998538</footer>
+
+  <script src="js/highlight.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

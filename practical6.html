@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML Practical File of Deepanshi (Roll No. 2610998538) - Practical 6 – Responsive Navigation Bar using Flexbox and Media Queries">
+  <meta name="author" content="Deepanshi">
+  <title>Practical 6 – Responsive Navigation Bar using Flexbox and Media Queries</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/github-dark.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">
+    <a href="index.html">&larr; Back to Home</a>
+    <span>Deepanshi &bull; Roll No. 2610998538</span>
+  </div></div>
+
+  <main class="page">
+    <h1>Practical 6 – Responsive Navigation Bar using Flexbox and Media Queries</h1>
+
+    <div class="aim">
+      <h2>Aim / Practical Question</h2>
+      <p>Design a responsive navigation bar using Flexbox properties such as justify-content and align-items. Implement media queries to ensure the layout adapts correctly on different screen sizes like mobile and desktop. Apply responsive design techniques using properties like min-width, max-width, and include the viewport meta tag for mobile optimization.</p>
+      <p class="lab-ref">Lab Plan reference: Labs 17–20</p>
+    </div>
+
+    <h2>Source Code</h2>
+    <p>Save the code below as <b>index.html</b> and open it in a browser. The file runs on its own.</p>
+    
+    <div class="file-panel active" id="p6-f0">
+      <button type="button" class="copy-btn">Copy code</button>
+<pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;!-- Viewport meta tag: makes the page scale correctly on mobile screens --&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Responsive Navigation Bar using Flexbox&lt;/title&gt;
+
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+    }
+
+    /* ========== FLEXBOX NAVIGATION BAR ========== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;   /* logo on the left, links on the right */
+      align-items: center;              /* vertically center items */
+      background-color: #1e3a8a;
+      padding: 0 24px;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: bold;
+      padding: 16px 0;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 18px 16px;
+    }
+
+    .nav-links a:hover { background-color: #3b82f6; }
+
+    /* ========== PAGE CONTENT ========== */
+    .container {
+      width: 90%;
+      max-width: 1000px;        /* never wider than 1000px */
+      min-width: 280px;         /* never narrower than 280px */
+      margin: 24px auto;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;          /* cards move to the next line when there is no space */
+      gap: 16px;
+    }
+
+    .card {
+      flex: 1 1 280px;          /* grow, shrink, minimum width 280px */
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .card h3 { margin-top: 0; color: #1e3a8a; }
+
+    footer {
+      text-align: center;
+      background-color: #1f2937;
+      color: #e5e7eb;
+      padding: 14px;
+    }
+
+    /* ========== MEDIA QUERIES ========== */
+
+    /* Tablets and smaller: reduce spacing */
+    @media (max-width: 768px) {
+      .navbar { padding: 0 12px; }
+      .nav-links a { padding: 18px 10px; }
+    }
+
+    /* Mobile: stack the navbar vertically */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+      .nav-links a { padding: 12px; border-top: 1px solid #3b82f6; }
+      .cards { flex-direction: column; }
+      .card { flex: 0 0 auto; }   /* height follows content in column direction */
+    }
+
+    /* Desktop: larger heading */
+    @media (min-width: 992px) {
+      .container h1 { font-size: 2.4rem; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;nav class=&quot;navbar&quot;&gt;
+    &lt;div class=&quot;logo&quot;&gt;MySite&lt;/div&gt;
+    &lt;ul class=&quot;nav-links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+  &lt;main class=&quot;container&quot;&gt;
+    &lt;h1&gt;Responsive Layout&lt;/h1&gt;
+    &lt;p&gt;Resize the browser window. Above 600px the navigation links sit in one row; below 600px they stack vertically.&lt;/p&gt;
+
+    &lt;div class=&quot;cards&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;h3&gt;Flexbox&lt;/h3&gt;
+        &lt;p&gt;&lt;code&gt;justify-content&lt;/code&gt; and &lt;code&gt;align-items&lt;/code&gt; position the navigation bar items.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;h3&gt;Media Queries&lt;/h3&gt;
+        &lt;p&gt;&lt;code&gt;@media&lt;/code&gt; rules change the layout for mobile, tablet and desktop screens.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;h3&gt;min-width / max-width&lt;/h3&gt;
+        &lt;p&gt;The container uses &lt;code&gt;min-width&lt;/code&gt; and &lt;code&gt;max-width&lt;/code&gt; to stay readable on any screen.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Responsive Design Practical&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </div>
+
+    <div class="output-head">
+      <h2>Output</h2>
+      <a class="btn-link" href="demos/practical6/index.html" target="_blank" rel="noopener">Open output in a new tab &#8599;</a>
+    </div>
+    <iframe class="output-frame" src="demos/practical6/index.html" title="Output of Practical 6"></iframe>
+
+    <p style="margin-top:28px"><a class="btn-link" href="index.html">&larr; Back to Home</a></p>
+  </main>
+
+  <footer class="site-footer">HTML Practical File &bull; Deepanshi &bull; Roll No. 2610998538</footer>
+
+  <script src="js/highlight.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
